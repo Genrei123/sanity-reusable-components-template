@@ -15,6 +15,22 @@
 export declare const internalGroqTypeReferenceTo: unique symbol
 
 // Source: ../sanity.schema.json
+export type SanityImageAssetReference = {
+  _ref: string
+  _type: 'reference'
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
+}
+
+export type ServiceImage = {
+  asset?: SanityImageAssetReference
+  media?: unknown // Unable to locate the referenced type "image.media" in schema
+  hotspot?: SanityImageHotspot
+  crop?: SanityImageCrop
+  alt: string
+  _type: 'image'
+}
+
 export type PageReference = {
   _ref: string
   _type: 'reference'
@@ -38,13 +54,6 @@ export type Link = {
   openInNewTab?: boolean
 }
 
-export type SanityImageAssetReference = {
-  _ref: string
-  _type: 'reference'
-  _weak?: boolean
-  [internalGroqTypeReferenceTo]?: 'sanity.imageAsset'
-}
-
 export type CallToAction = {
   _type: 'callToAction'
   eyebrow?: string
@@ -60,6 +69,20 @@ export type CallToAction = {
   }
   theme?: 'light' | 'dark'
   contentAlignment?: 'textFirst' | 'imageFirst'
+}
+
+export type ServicesGrid = {
+  _type: 'servicesGrid'
+  heading?: string
+  description?: string
+  services?: Array<{
+    image?: ServiceImage
+    heading: string
+    subheading?: string
+    price?: string
+    _type: 'service'
+    _key: string
+  }>
 }
 
 export type QuoteSection = {
@@ -210,6 +233,9 @@ export type Page = {
     | ({
         _key: string
       } & QuoteSection)
+    | ({
+        _key: string
+      } & ServicesGrid)
   >
 }
 
@@ -501,11 +527,13 @@ export type Geopoint = {
 }
 
 export type AllSanitySchemaTypes =
+  | SanityImageAssetReference
+  | ServiceImage
   | PageReference
   | PostReference
   | Link
-  | SanityImageAssetReference
   | CallToAction
+  | ServicesGrid
   | QuoteSection
   | InfoSection
   | BlockContentTextOnly

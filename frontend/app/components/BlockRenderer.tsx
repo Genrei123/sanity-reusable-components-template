@@ -3,6 +3,7 @@ import React from 'react'
 import Cta from '@/app/components/Cta'
 import Info from '@/app/components/InfoSection'
 import QuoteSection from '@/app/components/QuoteSection'
+import ServicesGrid from '@/app/components/ServicesGrid'
 import {dataAttr} from '@/sanity/lib/utils'
 import {PageBuilderSection} from '@/sanity/lib/types'
 
@@ -21,6 +22,7 @@ const Blocks = {
   callToAction: Cta,
   infoSection: Info,
   quoteSection: QuoteSection,
+  servicesGrid: ServicesGrid,
 } as BlocksType
 
 /**

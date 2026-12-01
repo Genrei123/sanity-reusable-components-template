@@ -47,7 +47,12 @@ export const page = defineType({
       title: 'Page builder',
       type: 'array',
       description: 'Build this page from reusable components. Each item has its own content.',
-      of: [{type: 'callToAction'}, {type: 'infoSection'}, {type: 'quoteSection'}],
+      of: [
+        {type: 'callToAction'},
+        {type: 'infoSection'},
+        {type: 'quoteSection'},
+        {type: 'servicesGrid'},
+      ],
       components: {input: PageBuilderInput},
       options: {
         insertMenu: {

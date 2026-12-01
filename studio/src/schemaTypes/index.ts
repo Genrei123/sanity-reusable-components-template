@@ -4,6 +4,7 @@ import {post} from './documents/post'
 import {callToAction} from './objects/callToAction'
 import {infoSection} from './objects/infoSection'
 import {quoteSection} from './objects/quoteSection'
+import {servicesGrid} from './objects/servicesGrid'
 import {settings} from './singletons/settings'
 import {link} from './objects/link'
 import {blockContent} from './objects/blockContent'
@@ -25,6 +26,7 @@ export const schemaTypes = [
   blockContentTextOnly,
   infoSection,
   quoteSection,
+  servicesGrid,
   callToAction,
   link,
 ]
