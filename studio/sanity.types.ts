@@ -62,6 +62,13 @@ export type CallToAction = {
   contentAlignment?: 'textFirst' | 'imageFirst'
 }
 
+export type QuoteSection = {
+  _type: 'quoteSection'
+  quote: string
+  attribution?: string
+  context?: string
+}
+
 export type InfoSection = {
   _type: 'infoSection'
   heading?: string
@@ -200,6 +207,9 @@ export type Page = {
     | ({
         _key: string
       } & InfoSection)
+    | ({
+        _key: string
+      } & QuoteSection)
   >
 }
 
@@ -496,6 +506,7 @@ export type AllSanitySchemaTypes =
   | Link
   | SanityImageAssetReference
   | CallToAction
+  | QuoteSection
   | InfoSection
   | BlockContentTextOnly
   | BlockContent

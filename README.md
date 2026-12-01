@@ -15,6 +15,14 @@ This template includes a [Next.js](https://nextjs.org/) app with a [Sanity Studi
 - **On-demand Publishing:** No waiting for rebuilds—new content is live instantly with Incremental Static Revalidation.
 - **Easy Media Management:** [Integrated Unsplash support](https://www.sanity.io/plugins/sanity-plugin-asset-source-unsplash) for seamless media handling.
 
+## Build pages with reusable components
+
+In Studio, create a **Page** named Home, set its slug to `home`, add a heading, and open **Page builder**. This document powers `/` and is the main document in Presentation. The component library shows the registered types and the number of items on that page. Add an Info Section, Call to Action or Quote, then add the same type again to give the second instance different content. Reorder items with the array controls. Changes are stored on the page, so editing one instance does not change the others.
+
+Open **Presentation** in Studio to see draft changes alongside the editor. Until the Home page document exists, Presentation reports �Missing a main document for /�. Other pages use `/<slug>`. Publish a page when it is ready. Preview requires both local servers, matching project and dataset settings, and the frontend read token; see the setup below.
+
+To register another component, define its object schema in `studio/src/schemaTypes/objects/`, add it to `schemaTypes` and the `pageBuilder` array in `documents/page.ts`, and add its frontend renderer to `frontend/app/components/BlockRenderer.tsx`. Extend `getPageQuery` if its fields need reference resolution, then run `npm run sanity:typegen --workspace=frontend`. The library count is derived from the array schema.
+
 ## Demo
 
 https://template-nextjs-clean.sanity.dev

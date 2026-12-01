@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {DocumentIcon} from '@sanity/icons'
+import {PageBuilderInput} from '../objects/PageBuilderInput'
 
 /**
  * Page schema.  Define and edit the fields for the 'page' content type.
@@ -22,6 +23,7 @@ export const page = defineType({
     defineField({
       name: 'slug',
       title: 'Slug',
+      description: 'Use home for the home page; other slugs become their page URL.',
       type: 'slug',
       validation: (Rule) => Rule.required(),
       options: {
@@ -44,17 +46,13 @@ export const page = defineType({
       name: 'pageBuilder',
       title: 'Page builder',
       type: 'array',
-      of: [{type: 'callToAction'}, {type: 'infoSection'}],
+      description: 'Build this page from reusable components. Each item has its own content.',
+      of: [{type: 'callToAction'}, {type: 'infoSection'}, {type: 'quoteSection'}],
+      components: {input: PageBuilderInput},
       options: {
         insertMenu: {
-          // Configure the "Add Item" menu to display a thumbnail preview of the content type. https://www.sanity.io/docs/studio/array-type#efb1fe03459d
-          views: [
-            {
-              name: 'grid',
-              previewImageUrl: (schemaTypeName) =>
-                `/static/page-builder-thumbnails/${schemaTypeName}.webp`,
-            },
-          ],
+          // Show all registered component types by name.
+          views: [{name: 'list'}],
         },
       },
     }),
